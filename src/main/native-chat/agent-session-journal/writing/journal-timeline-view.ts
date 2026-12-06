@@ -18,6 +18,8 @@ import { spelledProviderTimelineItemKey } from '../../../../shared/agent-session
 export type JournalTimelineView = {
   item(itemId: string): AgentJournalRenderItem | null
   itemBody(itemId: string): AgentJournalItemBody | null
+  /** In the journal store only non-hidden rows of the current epoch count: after a hide or an epoch
+   *  change the same provider key writes again (an ACP loss warning re-emitted on a later start). */
   hasVisibleProviderItemKey(key: string): boolean
   /** The most recently written turn row. */
   newestTurn(): AgentJournalRenderItem | null
